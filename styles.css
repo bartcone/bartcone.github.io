@@ -47,6 +47,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
@@ -62,16 +63,27 @@ body {
   color: inherit;
 }
 
-.top-accent {
-  height: 2px;
+.shader-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  background: var(--accent-bar);
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% -10%, rgba(0, 204, 145, 0.14), transparent 72%);
+}
+
+.shader-bg.is-ready {
+  background: none;
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   max-width: 650px;
   margin: 0 auto;
-  padding: clamp(44px, 8.5vh, 84px) 24px 72px;
+  padding: clamp(48px, 9vh, 88px) 24px 72px;
   animation: fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -126,7 +138,13 @@ body {
   color: var(--text-primary);
 }
 
-.theme-toggle {
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -141,26 +159,35 @@ body {
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.theme-toggle:hover {
+.icon-btn:hover {
   color: var(--text-primary);
   background-color: var(--surface-hover);
   border-color: var(--border);
 }
 
-.theme-toggle svg {
+.icon-btn svg {
   width: 16px;
   height: 16px;
 }
 
-.theme-toggle .icon-sun {
+.icon-btn .icon-sun,
+.icon-btn .icon-dither {
   display: none;
 }
 
-:root[data-theme="dark"] .theme-toggle .icon-sun {
+:root[data-theme="dark"] .icon-btn .icon-sun {
   display: block;
 }
 
-:root[data-theme="dark"] .theme-toggle .icon-moon {
+:root[data-theme="dark"] .icon-btn .icon-moon {
+  display: none;
+}
+
+.icon-btn[data-mode="dither"] .icon-dither {
+  display: block;
+}
+
+.icon-btn[data-mode="dither"] .icon-mesh {
   display: none;
 }
 
@@ -347,6 +374,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 36%);
   box-shadow: inset 0 0 0 1px var(--icon-ring);
   pointer-events: none;
 }
