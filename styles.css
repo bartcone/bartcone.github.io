@@ -331,6 +331,68 @@ button:focus-visible {
   color: var(--accent);
 }
 
+/* Experience List */
+.exp-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.exp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+a.exp-row:hover {
+  background-color: var(--surface-hover);
+}
+
+.exp-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.exp-company {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.exp-role {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.exp-dates {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+a.exp-row .arrow {
+  margin-left: 3px;
+}
+
+a.exp-row:hover .arrow {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+
 /* Apps Grid */
 .apps-grid {
   display: grid;
@@ -565,9 +627,10 @@ a.support-app-badge:hover {
     gap: 12px;
   }
 
-  .link-row {
+  .link-row,
+  .exp-row {
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
   }
 
   .support-apps {
