@@ -1,162 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bart Cone</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #fff;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bart Cone</title>
+  <meta name="description" content="Bart Cone — mobile apps, backends, reverse engineering, and security.">
+  <meta property="og:title" content="Bart Cone">
+  <meta property="og:description" content="Mobile apps, backends, reverse engineering, and security.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bartcone.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
-
-        .header {
-            background-color: #00CC91;
-            color: #fff;
-            padding: 2px 0;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        .section {
-            background-color: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        ul.apps {
-            grid-template-columns: repeat(auto-fill, 100px); /* Create a 3-column grid */
-            display: grid;
-            list-style: none;
-            grid-row-gap: 16px;
-            text-align: center;
-        }
-        
-
-        ul.apps img {
-            border: 1px solid #E3DCDC;
-            width: 84px;
-            height: 84px;
-            border-radius: 15px;
-        }
-
-        ul.apps span {
-            color: #807B7B;
-            font-size: 12px;
-        }
-    </style>
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-    <div class="header">
-    </div>
-    <div class="container">
-        <h2>Bart Cone</h2>
-        <div>
-            <p>
-            I'm a hacker at heart who happens to love designing and building pixel perfect mobile apps and the backends to support them.
-            <br /><br />
-            I used to play in CTF competitions (hacking competitions) so I also enjoy reverse engineering, crypto and anything security related.
-            </p>
-            <p>
-            Here's an introduction to reverse engineering I wrote in 2017.
-            <br /><br />
-            <a href="https://github.com/bartcone/reverse-engineering-blog">https://github.com/bartcone/reverse-engineering-blog</a>
+  <div class="top-accent" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="site-header">
+      <h1 class="site-title">Bart Cone</h1>
+      <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link" href="https://github.com/bartcone" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-link" href="mailto:bartcone@outlook.com">Email</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-label="About">
+        <p>
+          I'm a hacker at heart who happens to love designing and building pixel-perfect mobile apps and the backends to support them.
         </p>
-            <p>
-            Email me: <a href="mailto:bartcone@outlook.com">bartcone@outlook.com</a>
-            </p>
-            <div>
-                <p>Apps I've either built or significantly contributed to.</p>
-            <ul class="apps">
-                <li>
-                    <a target="_blank" href="https://apps.apple.com/us/app/skyrange-golf-range-finder/id6462957427?itsct=apps_box_link&itscg=30200"><img src="assets/skyrange.png"></a>
-                    <span>
-                        Skyrange
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/mellow.png">
-                    <span>
-                        Mellow
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/delivery.jpeg">
-                    <span>
-                        BMW Delivery
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/dev.jpg">
-                    <span>
-                        MCIB
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/iv.jpeg">
-                    <span>
-                        BMW iV
-                    </span>
-                </li>
-                <li>
-                    <a target="_blank" href="https://apps.apple.com/us/app/bmw-drivers-guide/id714042570?itsct=apps_box_link&itscg=30200"><img src="assets/dg.jpeg"></a>
-                    <span>
-                        BMW Driver's Guide
-                    </span>
-                </li>
-                <li>
-                    <a target="_blank" href="https://apps.apple.com/us/app/mini-motorers-guide/id902036212?itsct=apps_box_link&itscg=30200"><img src="assets/mini.jpg"></a>
-                    <span>
-                        MINI Motorer's Guide
-                    </span>
-                </li>
-                <li>
-                    <a target="_blank" href="https://apps.apple.com/us/app/rolls-royce-vehicle-guide/id1019177641?itsct=apps_box_link&itscg=30200"><img src="assets/rr.jpg"></a>
-                    <span>
-                        Rolls-Royce Vehicle Guide
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/mc.jpeg">
-                    <span>
-                        BMC MC
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/drift.jpeg">
-                    <span>
-                        Drift
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/relay.jpeg">
-                    <span>
-                        BMW Relay
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/dev.jpg">
-                    <span>
-                        R+
-                    </span>
-                </li>
-                <li>
-                    <img src="assets/dev.jpg">
-                    <span>
-                        Observations
-                    </span>
-                </li>
-            </ul>
-            </div>
+        <p>
+          I used to play in CTF competitions (hacking competitions), so I also enjoy reverse engineering, crypto, and anything security related.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="apps-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="apps-heading">Apps</h2>
+          <span class="section-count" aria-label="22 apps">22</span>
         </div>
-    </div>
+        <p class="section-lead">Apps I've either built or significantly contributed to.</p>
+
+        <ul class="apps-grid">
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/skyrange-golf-companion/id6462957427">
+              <span class="app-icon">
+                <img src="assets/skyrange.jpg" alt="Skyrange app icon" width="72" height="72">
+              </span>
+              <span class="app-name">Skyrange<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/budget-planner-mellow/id1332401340">
+              <span class="app-icon">
+                <img src="assets/mellow.jpg" alt="Mellow app icon" width="72" height="72">
+              </span>
+              <span class="app-name">Mellow<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/npkalc-fertilizer-calculator/id6497334549">
+              <span class="app-icon">
+                <img src="assets/npkalc.jpg" alt="NPKalc app icon" width="72" height="72">
+              </span>
+              <span class="app-name">NPKalc<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/branch-a-better-payday/id1047978697">
+              <span class="app-icon">
+                <img src="assets/branch.jpg" alt="Branch app icon" width="72" height="72">
+              </span>
+              <span class="app-name">Branch<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/uber-pro-card/id1615818085">
+              <span class="app-icon">
+                <img src="assets/uber-pro-card.jpg" alt="Uber Pro Card app icon" width="72" height="72">
+              </span>
+              <span class="app-name">Uber Pro Card<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/instacart-shopper-rewards/id6746809137">
+              <span class="app-icon">
+                <img src="assets/instacart-shopper-rewards.jpg" alt="Instacart Shopper Rewards app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Instacart Shopper Rewards<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/shiftkey-wallet/id6458781822">
+              <span class="app-icon">
+                <img src="assets/shiftkey-wallet.jpg" alt="ShiftKey Wallet app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">ShiftKey Wallet<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/nursa-direct/id1669571677">
+              <span class="app-icon">
+                <img src="assets/nursa-direct.jpg" alt="Nursa Direct app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Nursa Direct<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/kh-card/id6751657710">
+              <span class="app-icon">
+                <img src="assets/kh-card.jpg" alt="KH Card app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">KH Card<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/paymint-for-snapcare/id6449198329">
+              <span class="app-icon">
+                <img src="assets/paymint.jpg" alt="Paymint for SnapCare app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Paymint for SnapCare<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/ushg-digital-wallet/id6504258084">
+              <span class="app-icon">
+                <img src="assets/ushg-wallet.jpg" alt="USHG Digital Wallet app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">USHG Digital Wallet<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/bmw-drivers-guide/id714042570?itsct=apps_box_link&itscg=30200">
+              <span class="app-icon">
+                <img src="assets/dg.jpeg" alt="BMW Driver's Guide app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">BMW Driver's Guide<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/mini-motorers-guide/id902036212?itsct=apps_box_link&itscg=30200">
+              <span class="app-icon">
+                <img src="assets/mini.jpg" alt="MINI Motorer's Guide app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">MINI Motorer's Guide<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <a class="app-card" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/rolls-royce-vehicle-guide/id1019177641?itsct=apps_box_link&itscg=30200">
+              <span class="app-icon">
+                <img src="assets/rr.jpg" alt="Rolls-Royce Vehicle Guide app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Rolls-Royce Vehicle Guide<span class="app-ext" aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/delivery.jpeg" alt="BMW Delivery app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">BMW Delivery</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/iv.jpeg" alt="BMW iV app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">BMW iV</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/mc.jpeg" alt="BMW MC app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">BMW MC</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/relay.jpeg" alt="BMW Relay app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">BMW Relay</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/drift.jpeg" alt="Drift app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Drift</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/dev.jpg" alt="MCIB app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">MCIB</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/dev.jpg" alt="R+ app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">R+</span>
+            </div>
+          </li>
+          <li class="app-item">
+            <div class="app-card">
+              <span class="app-icon">
+                <img src="assets/dev.jpg" alt="Observations app icon" width="72" height="72" loading="lazy">
+              </span>
+              <span class="app-name">Observations</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="writing-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="writing-heading">Writing</h2>
+        </div>
+        <ul class="link-list">
+          <li>
+            <a class="link-row" href="https://github.com/bartcone/reverse-engineering-blog" target="_blank" rel="noopener noreferrer">
+              <span class="link-row-main">
+                <span class="link-row-title">Introduction to Reverse Engineering</span>
+                <span class="link-row-sub">github.com/bartcone/reverse-engineering-blog</span>
+              </span>
+              <span class="link-row-meta">
+                <span>2017</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="mailto:bartcone@outlook.com">bartcone@outlook.com</a>
+        <a href="https://github.com/bartcone" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="support.html">App Support</a>
+      </div>
+      <span class="footer-note">bartcone.com</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
