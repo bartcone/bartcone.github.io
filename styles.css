@@ -63,27 +63,16 @@ body {
   color: inherit;
 }
 
-.shader-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
+.top-accent {
+  height: 2px;
   width: 100%;
-  height: 360px;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 80% 70% at 50% -10%, rgba(0, 204, 145, 0.14), transparent 72%);
-}
-
-.shader-bg.is-ready {
-  background: none;
+  background: var(--accent-bar);
 }
 
 .page {
-  position: relative;
-  z-index: 1;
   max-width: 650px;
   margin: 0 auto;
-  padding: clamp(48px, 9vh, 88px) 24px 72px;
+  padding: clamp(44px, 8.5vh, 84px) 24px 72px;
   animation: fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -138,12 +127,6 @@ body {
   color: var(--text-primary);
 }
 
-.header-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -170,8 +153,7 @@ body {
   height: 16px;
 }
 
-.icon-btn .icon-sun,
-.icon-btn .icon-dither {
+.icon-btn .icon-sun {
   display: none;
 }
 
@@ -180,14 +162,6 @@ body {
 }
 
 :root[data-theme="dark"] .icon-btn .icon-moon {
-  display: none;
-}
-
-.icon-btn[data-mode="dither"] .icon-dither {
-  display: block;
-}
-
-.icon-btn[data-mode="dither"] .icon-mesh {
   display: none;
 }
 

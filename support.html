@@ -23,41 +23,20 @@
   </script>
 </head>
 <body>
-  <canvas class="shader-bg" id="shader-bg" aria-hidden="true"></canvas>
+  <div class="top-accent" aria-hidden="true"></div>
 
   <div class="page">
     <header class="site-header">
       <a class="back-link" href="./">← Bart Cone</a>
-      <span class="header-controls">
-        <button class="icon-btn" id="shader-toggle" type="button" data-mode="mesh" aria-pressed="false" aria-label="Switch background shader" title="Shader: Mesh (click for Dither)">
-          <svg class="icon-mesh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9-9-4.03-9-9 4.03-9 9-9Z"/>
-            <path d="M3.6 9h16.8M3.6 15h16.8"/>
-            <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>
-          </svg>
-          <svg class="icon-dither" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="5" cy="5" r="1.5"/>
-            <circle cx="12" cy="5" r="1.5"/>
-            <circle cx="19" cy="5" r="1.5"/>
-            <circle cx="8.5" cy="10" r="1.5"/>
-            <circle cx="15.5" cy="10" r="1.5"/>
-            <circle cx="5" cy="15" r="1.5"/>
-            <circle cx="12" cy="15" r="1.5"/>
-            <circle cx="19" cy="15" r="1.5"/>
-            <circle cx="8.5" cy="19.5" r="1.5"/>
-            <circle cx="15.5" cy="19.5" r="1.5"/>
-          </svg>
-        </button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
-      </span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
     </header>
 
     <main>
@@ -104,8 +83,6 @@
       <span class="footer-note">bartcone.com</span>
     </footer>
   </div>
-
-  <script src="shader.js" defer></script>
 
   <script>
     (function () {
