@@ -526,10 +526,10 @@ a.exp-row:hover .arrow {
 
 .phone-frame {
   position: relative;
-  width: 320px;
+  width: 304px;
   max-width: 100%;
   padding: 10px;
-  border-radius: 48px;
+  border-radius: 50px;
   background: linear-gradient(145deg, #27272a 0%, #161618 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.14),
@@ -577,7 +577,8 @@ a.exp-row:hover .arrow {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 38px;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 40px;
   overflow: hidden;
   background:
     radial-gradient(circle at 82% 10%, rgba(0, 204, 145, 0.18), transparent 52%),
@@ -636,6 +637,8 @@ a.exp-row:hover .arrow {
 /* Swipeable pages */
 .phone-pages {
   display: flex;
+  flex: 1;
+  min-height: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -658,16 +661,18 @@ a.exp-row:hover .arrow {
 .phone-page {
   flex: 0 0 100%;
   width: 100%;
+  height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  padding: 14px 16px 8px;
+  padding: 18px 14px 10px;
 }
 
 .springboard-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, 94px);
-  gap: 10px 8px;
+  grid-template-rows: repeat(4, 1fr);
+  height: 100%;
+  gap: 8px 6px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -691,9 +696,9 @@ a.exp-row:hover .arrow {
 
 .sb-icon {
   position: relative;
-  width: 54px;
-  height: 54px;
-  border-radius: 13px;
+  width: 52px;
+  height: 52px;
+  border-radius: 12.5px;
   overflow: hidden;
   background-color: #ffffff;
   box-shadow:
@@ -1003,7 +1008,7 @@ a.support-app-badge:hover {
   }
 
   .phone-frame {
-    width: min(320px, 100%);
+    width: min(304px, 100%);
   }
 }
 
